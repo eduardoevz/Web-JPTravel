@@ -1,0 +1,356 @@
+/* Variables de color y fuentes base */
+:root {
+    --primary-color: #007bff;    /* Azul brillante para acentos y CTA */
+    --secondary-color: #f8f9fa; /* Fondo gris claro */
+    --text-color: #333;
+    --light-text: #666;
+    --white: #fff;
+    --font-heading: 'Arial', sans-serif;
+    --font-body: 'Arial', sans-serif;
+    --whatsapp-color: #25d366; /* Color de WhatsApp */
+}
+
+/* Reset y estilos generales básicos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+/* --- Botones --- */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* --- Header y Navegación (INCLUYE LOGO) --- */
+.main-header {
+    background-color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    display: flex; 
+    align-items: center; 
+    text-decoration: none; 
+    color: var(--primary-color);
+}
+
+.logo {
+    font-size: 1.8em;
+    color: inherit; 
+}
+
+.logo-img {
+    height: 40px; 
+    width: auto;
+    margin-right: 10px; 
+    vertical-align: middle;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 25px;
+}
+
+.main-nav a {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Banner Superior de la Página --- */
+.page-banner {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+    /* Corrección del problema de header fijo/sticky */
+    margin-top: 100px; 
+}
+
+.page-banner h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+/* --- Sección Principal de Contacto (Formulario y Datos) --- */
+.contact-section {
+    padding: 60px 0;
+}
+
+.intro-contact-text {
+    text-align: center;
+    font-size: 1.1em;
+    margin-bottom: 50px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 40px;
+}
+
+/* Formulario */
+.contact-form-container h4 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    box-sizing: border-box; 
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Datos Directos y Horario */
+.contact-info-container {
+    padding: 30px;
+    border-radius: 8px;
+    background-color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact-info-container h4 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.contact-icon {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-right: 15px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.info-title-separator {
+    font-size: 1.3em;
+    color: var(--text-color);
+    margin: 30px 0 15px 0;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1em;
+}
+
+.schedule-table td {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+}
+
+.schedule-table tr:last-child td {
+    border-bottom: none;
+    font-weight: bold;
+    color: #dc3545; 
+}
+
+/* Redes Sociales */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-icon-link {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+.social-icon-link:hover {
+    color: #0056b3;
+}
+
+/* --- Estilos para el Mapa de Ubicación --- */
+.location-map {
+    padding: 40px 0;
+    background-color: var(--secondary-color);
+}
+
+.map-title {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.map-container {
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+    border-radius: 8px;
+    overflow: hidden; 
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+}
+
+
+/* --- Botón Flotante de WhatsApp --- */
+.whatsapp-float-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--whatsapp-color);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-size: 1.1em;
+    font-weight: bold;
+    z-index: 1000;
+    transition: transform 0.3s;
+}
+
+.whatsapp-float-btn:hover {
+    background-color: #1e8748;
+    transform: scale(1.05);
+}
+
+.whatsapp-float-btn i {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+/* --- Pie de página (Footer) --- */
+footer {
+    padding: 20px 0;
+    text-align: center;
+    background-color: #333;
+    color: var(--white);
+    font-size: 0.9em;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    .contact-form-container,
+    .contact-info-container {
+        padding: 25px;
+    }
+
+    .whatsapp-float-btn {
+        right: 15px;
+        bottom: 15px;
+        font-size: 1em;
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header .header-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .main-nav ul {
+        margin-top: 10px;
+    }
+    
+    .main-nav li {
+        margin: 5px 10px;
+    }
+
+    .whatsapp-float-btn span {
+        display: none; 
+    }
+    .whatsapp-float-btn {
+        padding: 15px;
+        border-radius: 50%;
+    }
+}

@@ -1,0 +1,584 @@
+/* Variables de color y fuentes base */
+:root {
+    --primary-color: #007bff;    /* Azul brillante para acentos y CTA */
+    --secondary-color: #f8f9fa; /* Fondo gris claro */
+    --text-color: #333;
+    --light-text: #666;
+    --white: #fff;
+    --font-heading: 'Arial', sans-serif;
+    --font-body: 'Arial', sans-serif;
+}
+
+/* Reset y estilos generales básicos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 40px auto;
+    width: 80%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+/* --- Botones --- */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-cta {
+    /* Estilo específico para el CTA final para hacerlo más grande */
+    display: inline-block;
+    background-color: #28a745; /* Un verde llamativo */
+    color: var(--white);
+    padding: 15px 40px;
+    border-radius: 50px; /* Forma de píldora */
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background-color 0.3s;
+}
+
+.btn-cta:hover {
+    background-color: #1e7e34;
+}
+
+/* --- Header y Navegación (Estilos que se repetirán en todas las páginas) --- */
+.main-header {
+    background-color: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 1.8em;
+}
+
+.logo a {
+    display: flex; 
+    align-items: center; 
+    text-decoration: none; 
+    color: var(--primary-color);
+}
+
+.logo {
+    /* Mantenemos el font-size pero eliminamos el color si es necesario */
+    font-size: 1.8em;
+    color: inherit; 
+}
+
+.logo-img {
+    height: 40px; 
+    width: auto;
+    margin-right: 10px; 
+    vertical-align: middle;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    margin-left: 25px;
+}
+
+.main-nav a {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+
+/* --- Sección Principal (Hero) - SLIDESHOW --- */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden; 
+}
+
+/* Contenedor de la presentación de diapositivas */
+.slideshow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Detrás del overlay */
+}
+
+/* La imagen de fondo real */
+.slide-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que la imagen cubra todo */
+    opacity: 0; /* Empieza invisible */
+    animation: fadeIn 1.5s ease-in-out forwards; /* Aplica la animación */
+}
+
+/* Keyframes para una transición suave de fundido */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Capa oscura (Overlay) */
+.hero-overlay {
+    background-color: rgba(0, 0, 0, 0.5); /* Capa oscura sobre la imagen */
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2; /* Encima de las imágenes, debajo del texto */
+    display: flex;
+    align-items: center;
+}
+
+/* Contenido del Hero (Título/CTA) */
+.hero-content {
+    text-align: center;
+    color: var(--white);
+    flex-direction: column;
+    z-index: 3; /* Encima de todo */
+}
+
+.claim-title {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.main-title {
+    font-size: 3.5em;
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+/* --- Introducción Breve --- */
+.intro-section {
+    padding: 40px 0;
+    background-color: var(--secondary-color);
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/* --- Servicios Destacados --- */
+.services-section {
+    padding: 60px 0;
+}
+
+.service-icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.service-blocks {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    flex: 1;
+    max-width: 350px;
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px); /* Pequeño efecto al pasar el ratón */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.service-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.service-link {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+/* --- Ventaja Competitiva --- */
+.value-prop-section {
+    padding: 60px 0;
+    background-color: var(--secondary-color);
+}
+
+.value-blocks {
+    display: flex;
+    gap: 20px;
+    justify-content: space-around;
+}
+
+.value-card {
+    text-align: center;
+    flex: 1;
+    max-width: 300px;
+    padding: 20px;
+}
+
+.value-icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.value-card h4 {
+    margin-bottom: 5px;
+    color: var(--text-color);
+}
+
+/* --- Llamada a la Acción (CTA) Final --- */
+.cta-section {
+    background-color: var(--primary-color);
+    padding: 80px 0;
+    text-align: center;
+    color: var(--white);
+}
+
+.cta-section h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+/* --- Pie de página (Footer) --- */
+footer {
+    padding: 20px 0;
+    text-align: center;
+    background-color: #333;
+    color: var(--white);
+    font-size: 0.9em;
+}
+
+/* --- Responsive Básico (Móviles y Tablets) --- */
+@media (max-width: 900px) {
+    .service-blocks,
+    .value-blocks {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .service-card,
+    .value-card {
+        max-width: 80%;
+        margin-bottom: 20px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-nav li {
+        margin: 5px 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 2.5em;
+    }
+    
+    .cta-section h2 {
+        font-size: 1.5em;
+    }
+
+    .btn-cta {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+}
+
+/* --- Destinos (Galería/Inspiración) --- */
+.destinations-section {
+    padding: 60px 0;
+}
+
+.section-intro-text {
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 50px;
+    color: var(--light-text);
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 300px 300px;
+    gap: 15px;
+}
+
+.destination-card {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* El primer destino es más grande (ocupa dos columnas) */
+.large-card {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: var(--white);
+    padding: 20px;
+    transition: background 0.3s;
+}
+
+.destination-card:hover .card-overlay {
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+}
+
+.card-overlay h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.5em;
+}
+
+.btn-card {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+/* --- Guías Informativas --- */
+.guides-section {
+    margin-top: 60px;
+}
+
+.guides-title {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    color: var(--text-color);
+}
+
+.guides-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* NUEVO: Estilo del enlace que envuelve la tarjeta */
+.guide-link {
+    text-decoration: none; /* Quitar el subrayado típico del enlace */
+    color: var(--text-color); /* Heredar el color de texto normal */
+    flex: 1; /* Permite que el enlace ocupe el espacio completo */
+    max-width: 350px;
+}
+
+.guide-item {
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: box-shadow 0.3s, transform 0.3s;
+    height: 100%; /* Asegura que todas las tarjetas tengan la misma altura si el contenido es similar */
+}
+
+/* Efecto al pasar el ratón sobre la tarjeta a través del enlace */
+.guide-link:hover .guide-item {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px); /* Pequeño desplazamiento para interacción */
+}
+
+.guide-tag {
+    background-color: #ffe0b2;
+    color: #ff9800;
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.guide-item h5 {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+/* [Asegúrate de mantener los ajustes responsive de la versión anterior para esta sección] */
+@media (max-width: 900px) {
+    /* ... (Estilos responsive anteriores para guides-grid, guide-item) ... */
+}
+/* --- Testimonios y Casos de Éxito --- */
+.testimonials-section {
+    padding: 60px 0;
+}
+
+.testimonial-carousel {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.testimonial-card {
+    flex: 1;
+    max-width: 350px;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.quote-icon {
+    font-size: 3em;
+    color: var(--primary-color);
+    line-height: 0.5;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.testimonial-text {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.client-info {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.client-name {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.client-trip {
+    font-size: 0.9em;
+    color: var(--light-text);
+}
+
+.cta-testimonial {
+    text-align: center;
+    font-size: 1.4em;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- Responsive (Ajustes para móviles y tablets) --- */
+@media (max-width: 900px) {
+    /* Destinos */
+    .destination-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    .large-card {
+        grid-column: span 2; /* Sigue ocupando todo el ancho en la parte superior */
+        grid-row: span 1;
+        height: 300px;
+    }
+    
+    .guides-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .guide-item {
+        max-width: 90%;
+    }
+
+    /* Testimonios */
+    .testimonial-carousel {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .testimonial-card {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    .destination-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móviles pequeños */
+        grid-template-rows: auto;
+    }
+
+    .large-card {
+        grid-column: span 1;
+    }
+}
